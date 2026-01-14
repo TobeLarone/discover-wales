@@ -1,0 +1,7 @@
+{% extends "base.html" %} {% block title %}Welsh Translator{% endblock %} {% block content %}
+<section class="page-header"><div class="container"><h1>Welsh Translator</h1><p>Learn basic Welsh words!</p></div></section>
+<section class="content-section"><div class="container">
+<form id="translateForm" class="translate-form"><input type="text" id="translateInput" placeholder="Type a word..." required><button type="submit" class="btn-primary">Translate</button></form>
+<div id="translationResult" class="result-box" style="display:none;"><p id="translatedText"></p></div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=1080&fit=crop');"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">Discover Wales</h1>
+        <p class="hero-subtitle">Ancient castles, soaring mountains, and living legends</p>
+        <div class="hero-buttons">
+            <a href="/about" class="btn btn-primary">Explore Wales</a>
+            <a href="/gallery" class="btn btn-secondary">See Gallery</a>
+        </div>
+    </div>
+</section>
+
+<section class="quick-facts">
+    <div class="container">
+        <h2 class="section-title">Why Wales is Extraordinary</h2>
+        <div class="facts-grid">
+            <div class="fact-card">
+                <div class="icon-wrapper"><i class="fas fa-castle"></i></div>
+                <h3>600+ Castles</h3>
+                <p>More per square mile than ANY country in Europe</p>
+            </div>
+            <div class="fact-card">
+                <div class="icon-wrapper"><i class="fas fa-language"></i></div>
+                <h3>Living Language</h3>
+                <p>Welsh (Cymraeg) - Europe's oldest living language</p>
+            </div>
+            <div class="fact-card">
+                <div class="icon-wrapper"><i class="fas fa-mountain"></i></div>
+                <h3>Majestic Peaks</h3>
+                <p>Snowdonia's mountains will take your breath away</p>
+            </div>
+            <div class="fact-card">
+                <div class="icon-wrapper"><i class="fas fa-flag"></i></div>
+                <h3>Y Ddraig Goch</h3>
+                <p>The Red Dragon - world's oldest national flag</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready for an Adventure?</h2>
+        <p>Test your knowledge and learn Welsh!</p>
+        <div class="cta-buttons">
+            <a href="/quiz" class="btn btn-primary">Take the Quiz</a>
+            <a href="/interactive" class="btn btn-outline">Learn Welsh</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

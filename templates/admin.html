@@ -1,0 +1,13 @@
+{% extends "base.html" %} {% block title %}Admin{% endblock %} {% block content %}
+    <section class="content-section" style="padding-top:120px;">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            <h2>Guestbook Entries</h2>
+            {% for visitor in visitors %}<div class="admin-item"><strong>{{ visitor.name }}</strong> - <small>{{ visitor.created_at }}</small>
+                <p>{{ visitor.message }}</p>
+            </div>{% endfor %}
+            <h2>Quiz Scores</h2>
+            {% for score in scores %}<div class="admin-item"><strong>{{ score.name }}</strong>: {{ score.score }}/{{ score.total_questions }}<small>{{ score.created_at }}</small></div>{% endfor %}
+        </div>
+    </section>
+{% endblock %}

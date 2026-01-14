@@ -1,0 +1,52 @@
+{% extends "base.html" %} {% block title %}Wales Quiz{% endblock %} {% block content %}
+<section class="page-header"><div class="container"><h1>Wales Knowledge Quiz</h1><p>Test your knowledge!</p></div></section>
+<section class="content-section"><div class="container">
+<div id="quiz-container" class="quiz-container">
+<div class="quiz-progress"><div id="progress-bar" class="progress-bar"></div></div>
+<div id="question-box"><h2 id="question-number"></h2><p id="question"></p><div id="answers" class="answer-grid"></div><div id="feedback" class="quiz-feedback"></div></div>
+<div id="score-box" class="score-box" style="display:none;"><h2>Quiz Complete!</h2><div class="score-circle"><span id="final-score"></span></div><input type="text" id="playerName" placeholder="Your name"><button onclick="saveScore()" class="btn-primary">Save Score</button></div>
+</div>
+</div></section>
+<script>
+const quizData = [
+{q:"How many castles in Wales?",a:[400,600,1000,200],c:600},
+{q:"What's the Welsh name for Wales?",a:["Alba","Cymru","Eire","Kernow"],c:"Cymru"},
+{q:"What's on the Welsh flag?",a:["Lion","Unicorn","Dragon","Eagle"],c:"Dragon"},
+{q:"What's the tallest mountain?",a:["Ben Nevis","Scafell Pike","Snowdon","Pen y Fan"],c:"Snowdon"}
+];
+let current=0, score=0;
+function loadQuestion(){
+if(current>=quizData.length)return showScore();
+const q=quizData[current];
+document.getElementById('question').textContent=q.q;
+const div=document.getElementById('answers');
+div.innerHTML='';
+q.a.forEach(ans=>{
+const btn=document.createElement('button');
+btn.className='answer-btn';
+btn.textContent=ans;
+btn.onclick=()=>checkAnswer(ans);
+div.appendChild(btn);
+});
+document.getElementById('progress-bar').style.width=((current+1)/quizData.length*100)+'%';
+}
+function checkAnswer(answer){
+const feedback=document.getElementById('feedback');
+if(answer===quizData[current].c){score++;feedback.className='quiz-feedback correct';feedback.textContent='✅ Correct!';}
+else{feedback.className='quiz-feedback wrong';feedback.textContent=`❌ Wrong! Answer: ${quizData[current].c}`;}
+current++;setTimeout(loadQuestion,1500);
+}
+function showScore(){
+document.getElementById('question-box').style.display='none';
+document.getElementById('score-box').style.display='block';
+document.getElementById('final-score').textContent=`${score}/${quizData.length}`;
+}
+function saveScore(){
+const name=document.getElementById('playerName').value;
+if(!name)return alert('Enter your name!');
+fetch('/submit-quiz',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,score,total:quizData.length})})
+.then(()=>alert('Score saved!'));
+}
+loadQuestion();
+</script>
+{% endblock %}

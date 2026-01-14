@@ -1,0 +1,26 @@
+{% extends "base.html" %} {% block title %}Guestbook{% endblock %} {% block content %}
+<section class="page-header"><div class="container"><h1>Visitor Guestbook</h1><p>Share your thoughts about Wales</p></div></section>
+<section class="content-section"><div class="container">
+<div class="guestbook-layout">
+<div class="guestbook-sign">
+<h2>Sign the Book</h2>
+<form action="/guestbook" method="POST" class="guestbook-form">
+<input type="text" name="name" placeholder="Your name" required>
+<textarea name="message" placeholder="Your message..." rows="4" required></textarea>
+<button type="submit" class="btn-primary">Sign</button>
+</form>
+</div>
+<div class="guestbook-entries">
+<h2>Recent Messages</h2>
+{% for entry in entries %}
+<div class="entry-card">
+<div class="entry-header"><strong>{{ entry.name }}</strong><span class="entry-date">{{ entry.created_at[:10] }}</span></div>
+<p>{{ entry.message }}</p>
+</div>
+{% else %}
+<p style="text-align:center; color:#666;">No messages yet. Be the first!</p>
+{% endfor %}
+</div>
+</div>
+</div></section>
+{% endblock %}

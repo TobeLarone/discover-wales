@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Discover Wales{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🏴󠁧󠁢󠁷󠁬󠁳󠁿 Discover Wales</a>
+            <ul class="nav-menu">
+                <li><a href="/" {% if request.path == '/' %}class="active"{% endif %}>Home</a></li>
+                <li><a href="/about" {% if request.path == '/about' %}class="active"{% endif %}>About</a></li>
+                <li><a href="/interactive" {% if request.path == '/interactive' %}class="active"{% endif %}>Translator</a></li>
+                <li><a href="/gallery" {% if request.path == '/gallery' %}class="active"{% endif %}>Gallery</a></li>
+                <li><a href="/quiz" {% if request.path == '/quiz' %}class="active"{% endif %}>Quiz</a></li>
+                <li><a href="/guestbook" {% if request.path == '/guestbook' %}class="active"{% endif %}>Guestbook</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main>{% block content %}{% endblock %}</main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 CS50 Final Project | Discover Wales</p>
+            <p><a href="/admin" style="color: white;">Admin Panel</a></p>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
